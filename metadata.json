@@ -1,0 +1,6 @@
+{
+  "name": "Apex Route — Real-Road 2D Online Racing",
+  "description": "A 2D top-down online multiplayer street racing game powered by OpenStreetMap, Leaflet, OSRM road routing, and PeerJS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

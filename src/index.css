@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+    background-color: #070b12;
+    color: #f8fafc;
+  }
+}
+
+.font-display {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-racing {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Segoe UI", system-ui, sans-serif;
+  font-style: italic;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-num {
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", "Menlo", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-motorsport-stage {
+  background-color: #070b12;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(245, 158, 11, 0.14), transparent 70%),
+    radial-gradient(ellipse 65% 45% at 85% 95%, rgba(6, 182, 212, 0.12), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.mk-card-angled {
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.mk-hud-angled {
+  clip-path: polygon(18px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.mk-hex-slot {
+  clip-path: polygon(18% 0%, 82% 0%, 100% 28%, 100% 72%, 82% 100%, 18% 100%, 0% 72%, 0% 28%);
+}
+
+/* Custom sleek horizontal scrollbar for garage part rows */
+.garage-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.garage-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 9999px;
+}
+.garage-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.45);
+  border-radius: 9999px;
+}
+.garage-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(250, 204, 21, 0.75);
+}
+
+@keyframes rank-pop {
+  0% {
+    transform: scale(1.42);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-rank-pop {
+  animation: rank-pop 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes rank-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.animate-rank-ring {
+  animation: rank-ring 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes diff-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.38;
+  }
+}
+
+.animate-diff-blink {
+  animation: diff-blink 700ms ease-in-out infinite;
+}
+
+@keyframes final-lap-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.8;
+  }
+}
+
+.animate-final-lap {
+  animation: final-lap-pulse 900ms ease-in-out infinite;
+}
+
+.leaflet-container {
+  background: #0b111d !important;
+  font-family: inherit;
+  cursor: crosshair;
+}
+
+.leaflet-marker-icon.apex-wp-icon {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-control-attribution {
+  background: rgba(7, 11, 18, 0.78) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+.apex-dark-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(94%) saturate(70%);
+}
